@@ -460,7 +460,7 @@ impl<'input> Iterator for Stream<'_, '_, 'input> {
                         'u' => {
                             // Kitty keyboard events
                             let key = match csi.params[0] {
-                                97 ..= 122 => Some(InputKey::new(csi.params[0] as u32 & !0x20)), // Shift a-z to A-Z
+                                97..=122 => Some(InputKey::new(csi.params[0] as u32 & !0x20)), // Shift a-z to A-Z
                                 127 => Some(vk::BACK),
 
                                 // F13-F24
@@ -509,20 +509,18 @@ impl<'input> Iterator for Stream<'_, '_, 'input> {
                                 57363 => Some(vk::APPS), // Menu
 
                                 // Keys to Ignore
-                                57358 => None, // Caps Lock
-                                57359 => None, // Scroll Lock
-                                57360 => None, // Num Lock
-                                57361 => None, // Print Screen
-                                57362 => None, // Pause
-                                57388 ..= 57398 => None, // F25-F35
-                                57428 ..= 57440 => None, // Media and Volume
-                                57441 ..= 57454 => None, // Left/Right Modifiers
+                                57358 => None,         // Caps Lock
+                                57359 => None,         // Scroll Lock
+                                57360 => None,         // Num Lock
+                                57361 => None,         // Print Screen
+                                57362 => None,         // Pause
+                                57388..=57398 => None, // F25-F35
+                                57428..=57440 => None, // Media and Volume
+                                57441..=57454 => None, // Left/Right Modifiers
 
                                 _ => Some(InputKey::new(csi.params[0] as u32)),
                             }?;
-                            return Some(Input::Keyboard(
-                                key | Self::parse_modifiers(csi),
-                            ));
+                            return Some(Input::Keyboard(key | Self::parse_modifiers(csi)));
                         }
                         _ => {}
                     }
